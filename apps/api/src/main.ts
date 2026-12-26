@@ -1,5 +1,10 @@
-import { Effect, Console } from "effect"
+import { Schema } from "effect"
+import { HttpApi, HttpApiEndpoint, HttpApiGroup } from "effect/http-api"
 
-const program = Console.log("Hello, World!")
+const System = HttpApiGroup.make("system").add(
+  HttpApiEndpoint.get("health", "/health", {
+    success: Schema.Struct({ status: Schema.Literal("ok") })
+  })
+)
 
-const result = Effect.runSync(program)
+export const Api = HttpApi.make("api").add(System)

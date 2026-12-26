@@ -3,6 +3,7 @@ packages:
 catalog:
   mode: strict
   entries:
+    '@effect/platform-node': ^4.2.2
     '@types/node': ^26.6.12
     effect: ^4.2.2
     typescript: ^7.1.2

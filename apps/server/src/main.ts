@@ -1,5 +1,14 @@
-import { Effect, Console } from "effect"
+import { NodeHttpServer, NodeRuntime } from "@effect/platform-node"
+import { Layer } from "effect"
+import { HttpRouter } from "effect/http"
+import { createServer } from "node:http"
+import { Routes } from "./routes.ts"
 
-const program = Console.log("Hello, World!")
+const Server = HttpRouter.serve(Routes).pipe(
+  Layer.provide(NodeHttpServer.layer(createServer, {
+    host: "0.0.0.0",
+    port: Number(process.env.PORT ?? 3000)
+  }))
+)
 
-const result = Effect.runSync(program)
+Layer.launch(Server).pipe(NodeRuntime.runMain)

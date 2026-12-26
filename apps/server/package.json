@@ -2,9 +2,11 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +17,8 @@
     "typescript": "catalog:"
   },
   "dependencies": {
+    "@effect/platform-node": "catalog:",
+    "api": "workspace:*",
     "effect": "catalog:"
   }
 }
