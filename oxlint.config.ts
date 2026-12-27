@@ -11,4 +11,20 @@ export default defineConfig({
     reportUnusedDisableDirectives: "error",
   },
   ignorePatterns: ["repos/**"],
+  overrides: [
+    {
+      files: ["**/src/**/*.ts"],
+      excludeFiles: ["**/src/config/env.ts"],
+      rules: {
+        "no-restricted-properties": [
+          "error",
+          {
+            object: "process",
+            property: "env",
+            message: "Read validated environment variables through config/env.ts.",
+          },
+        ],
+      },
+    },
+  ],
 })

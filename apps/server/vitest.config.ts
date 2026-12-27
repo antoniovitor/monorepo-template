@@ -5,6 +5,12 @@ export default defineConfig({
     projects: [
       {
         test: {
+          name: "unit",
+          include: ["**/*.unit.test.ts"],
+        },
+      },
+      {
+        test: {
           name: "integration",
           include: ["**/*.int.test.ts"],
         },

@@ -10,12 +10,13 @@
     "dev": "node --watch src/main.ts",
     "start": "node src/main.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --project integration",
+    "test": "vitest run --project unit --project integration",
+    "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "vitest run --project e2e",
     "test:all": "vitest run",
-    "test:watch": "vitest watch --project integration",
-    "test:coverage": "vitest run --coverage --project integration"
+    "test:watch": "vitest watch --project unit --project integration",
+    "test:coverage": "vitest run --coverage --project unit --project integration"
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
