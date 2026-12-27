@@ -1,4 +1,7 @@
 schemaVersion: "1"
 name: monorepo-template
-agent: codex
+agent: shell
 workspace: .
+kits:
+  - sbx/codex-mixin:latest
+  - /home/vitor/.config/dev/kits/opencode-yolo

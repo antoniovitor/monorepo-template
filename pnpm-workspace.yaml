@@ -6,10 +6,13 @@ catalog:
   mode: strict
   entries:
     "@effect/platform-node": ^4.2.2
+    "@effect/vitest": 4.2.2
     "@types/node": ^26.6.12
+    "@vitest/coverage-v8": 5.1.2
     effect: ^4.2.2
     lefthook: ^2.3.3
     oxfmt: ^0.84.0
     oxlint: ^1.99.0
     tsrs: ^7.1.0
     typescript: ^7.1.2
+    vitest: 5.1.2
