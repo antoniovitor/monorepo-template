@@ -2,15 +2,27 @@
   "name": "monorepo-template",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
   "scripts": {
     "dev": "pnpm --filter server dev",
     "start": "pnpm --filter server start",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm --filter server test"
+    "test": "pnpm --filter server test",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "devDependencies": {
+    "lefthook": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "tsrs": "catalog:"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -18,6 +30,5 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.30.1",
-  "type": "module"
+  "packageManager": "pnpm@12.30.1"
 }

@@ -1,12 +1,14 @@
-import { Layer } from "effect"
-import { HttpRouter, HttpServer } from "effect/http"
 import assert from "node:assert/strict"
 import { test } from "node:test"
+
+import { Layer } from "effect"
+import { HttpRouter, HttpServer } from "effect/http"
+
 import { Routes } from "../src/routes.ts"
 
-test("GET /health returns the server status", async (t) => {
+await test("GET /health returns the server status", async (t) => {
   const { handler, dispose } = HttpRouter.toWebHandler(
-    Routes.pipe(Layer.provide(HttpServer.layerServices))
+    Routes.pipe(Layer.provide(HttpServer.layerServices)),
   )
   t.after(() => dispose())
 
