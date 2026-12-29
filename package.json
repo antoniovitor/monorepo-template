@@ -22,13 +22,16 @@
     "test:e2e": "pnpm -r run test:e2e",
     "test:all": "pnpm -r run test:all",
     "test:watch": "pnpm -r --parallel run test:watch",
-    "test:coverage": "pnpm -r run test:coverage"
+    "test:coverage": "pnpm -r run test:coverage",
+    "prepare": "effect-tsgo patch --typescript --tsrs"
   },
   "devDependencies": {
+    "@effect/tsgo": "catalog:",
     "lefthook": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
-    "tsrs": "catalog:"
+    "tsrs": "catalog:",
+    "typescript": "catalog:"
   },
   "devEngines": {
     "packageManager": {
