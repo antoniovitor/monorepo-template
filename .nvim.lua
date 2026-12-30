@@ -11,3 +11,15 @@ vim.lsp.config("tsc", {
 })
 
 vim.lsp.enable("tsc")
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = vim.api.nvim_create_augroup("MonorepoOxfmt", { clear = true }),
+  pattern = root .. "/**/*.{js,jsx,ts,tsx,json,jsonc,css,html}",
+  callback = function(args)
+    require("conform").format({
+      bufnr = args.buf,
+      formatters = { "oxfmt" },
+      timeout_ms = 3000,
+    })
+  end,
+})

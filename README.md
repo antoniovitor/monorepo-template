@@ -1,5 +1,16 @@
 # monorepo-template
 
+## Web
+
+Run `pnpm --filter web dev` to start Vite. Use `pnpm --filter web build` to
+build the app and `pnpm --filter web preview` to serve the build locally.
+
+The app uses React Router in declarative mode. [`App.tsx`](apps/web/src/App.tsx)
+mounts `BrowserRouter` and declares the routes. Use `Link` for client-side navigation.
+
+When deploying `apps/web/dist`, configure the host to serve `index.html` for
+unmatched paths so direct visits and reloads work on routes such as `/about`.
+
 ## Environment
 
 Declare and validate server environment variables in [`apps/server/src/config/env.ts`](apps/server/src/config/env.ts).
@@ -22,7 +33,7 @@ Each app owns its Vitest configuration. Run these commands from the repository r
 | Command                 | Tests                                                 |
 | ----------------------- | ----------------------------------------------------- |
 | `pnpm test`             | Unit, contract and integration                        |
-| `pnpm test:unit`        | API and server unit tests                             |
+| `pnpm test:unit`        | API, server and web unit tests                        |
 | `pnpm test:contract`    | Public API contract in the generated OpenAPI document |
 | `pnpm test:integration` | Server routes in memory                               |
 | `pnpm test:e2e`         | Server over real HTTP on a temporary loopback port    |
@@ -37,14 +48,14 @@ It needs no running server and does not execute the production entry point or re
 Vitest selects tests by filename anywhere in the owning app, including beside
 the source code or under `test/`. Use one of these suffixes.
 
-| Category    | Example                    | Apps        |
-| ----------- | -------------------------- | ----------- |
-| Unit        | `health.unit.test.ts`      | API, server |
-| Contract    | `openapi.contract.test.ts` | API         |
-| Integration | `health.int.test.ts`       | Server      |
-| E2E         | `health.e2e.test.ts`       | Server      |
+| Category    | Example                                    | Apps             |
+| ----------- | ------------------------------------------ | ---------------- |
+| Unit        | `health.unit.test.ts`, `App.unit.test.tsx` | API, server, web |
+| Contract    | `openapi.contract.test.ts`                 | API              |
+| Integration | `health.int.test.ts`                       | Server           |
+| E2E         | `health.e2e.test.ts`                       | Server           |
 
-Files named only `*.test.ts` without a category are skipped. When adding a new
+Files named only `*.test.ts` or `*.test.tsx` without a category are skipped. When adding a new
 category to an app, register it in that app's `vitest.config.ts` and package scripts.
 
 Use `it` for plain assertions, `it.effect` for scoped Effect tests with test services,
