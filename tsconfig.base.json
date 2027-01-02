@@ -8,6 +8,7 @@
         "noExternal": false,
         "includeSuggestionsInTsc": false,
         "ignoreEffectWarningsInTscExitCode": true,
+        "allowedUnstableApis": ["effect/http", "effect/http-api", "effect/crypto"],
         "diagnosticSeverity": {
           "abortControllerInEffect": "warning",
           "acquireReleaseDisposable": "warning",
@@ -135,8 +136,64 @@
           "unsafeEffectTypeAssertion": "error",
           "yieldInCallArgument": "suggestion"
         },
+        // Each allowedUnstableApis list replaces the previous list for matching files.
         "overrides": [
           {
+            // Server database modules.
+            "include": ["**/apps/server/src/db/**/*.ts"],
+            "options": {
+              "allowedUnstableApis": ["@effect/sql-pg", "effect/FileSystem", "effect/Path"]
+            }
+          },
+          {
+            // Server test setup modules.
+            "include": ["**/apps/server/test/setup/**/*.ts"],
+            "options": {
+              "allowedUnstableApis": ["@effect/platform-node", "effect/crypto"]
+            }
+          },
+          {
+            // Server entry point and command-line scripts.
+            "include": ["**/apps/server/src/main.ts", "**/apps/server/scripts/**/*.ts"],
+            "options": {
+              "allowedUnstableApis": ["@effect/platform-node"]
+            }
+          },
+          {
+            // All TypeScript and TSX test files.
+            "include": ["**/*.test.ts", "**/*.test.tsx"],
+            "options": {
+              "allowedUnstableApis": ["@effect/vitest"]
+            }
+          },
+          {
+            // Contract tests that inspect the generated OpenAPI document.
+            "include": ["**/*.contract.test.ts", "**/*.contract.test.tsx"],
+            "options": {
+              "allowedUnstableApis": ["@effect/vitest", "effect/http-api"]
+            }
+          },
+          {
+            // Integration tests, including in-memory OpenAPI checks.
+            "include": ["**/*.int.test.ts", "**/*.int.test.tsx"],
+            "options": {
+              "allowedUnstableApis": [
+                "@effect/vitest",
+                "@effect/platform-node",
+                "effect/http-api",
+                "effect/Path"
+              ]
+            }
+          },
+          {
+            // End-to-end tests that exercise the server over HTTP.
+            "include": ["**/*.e2e.test.ts", "**/*.e2e.test.tsx"],
+            "options": {
+              "allowedUnstableApis": ["@effect/vitest", "@effect/platform-node", "effect/http"]
+            }
+          },
+          {
+            // Tests ending in .test.ts, excluding .test.tsx.
             "include": ["**/*.test.ts"],
             "options": {
               "diagnosticSeverity": {
@@ -147,6 +204,7 @@
             }
           },
           {
+            // Application entry points that may use Node built-ins.
             "include": ["**/src/main.ts"],
             "options": {
               "diagnosticSeverity": {

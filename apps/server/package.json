@@ -7,7 +7,7 @@
   "author": "",
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/main.ts",
+    "dev": "pnpm db:up && node --watch src/main.ts",
     "start": "node src/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project unit --project integration",
@@ -16,17 +16,28 @@
     "test:e2e": "vitest run --project e2e",
     "test:all": "vitest run",
     "test:watch": "vitest watch --project unit --project integration",
-    "test:coverage": "vitest run --coverage --project unit --project integration"
+    "test:coverage": "vitest run --coverage --project unit --project integration",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/migrate.ts",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
+    "@effect/sql-pg": "4.2.2",
     "api": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.6",
     "effect": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
+    "@testcontainers/postgresql": "12.2.4",
     "@types/node": "catalog:",
+    "@types/pg": "8.23.1",
     "@vitest/coverage-v8": "catalog:",
+    "drizzle-kit": "1.0.0-rc.6",
+    "pg": "8.23.1",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

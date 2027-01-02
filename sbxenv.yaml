@@ -5,3 +5,5 @@ workspace: .
 kits:
   - sbx/codex-mixin:latest
   - /home/vitor/.config/dev/kits/opencode-yolo
+  - sbx/claude-mixin:latest
+  - sbx/antigravity-mixin:latest

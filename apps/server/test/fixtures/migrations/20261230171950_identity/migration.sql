@@ -1,0 +1,3 @@
+CREATE TABLE test_identity (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+);

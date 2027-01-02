@@ -1,5 +1,5 @@
-import { expect, it } from "@effect/vitest"
 import { Schema } from "effect"
+import { expect, it } from "vitest"
 
 import { HealthResponse } from "./main.ts"
 
