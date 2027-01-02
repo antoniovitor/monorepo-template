@@ -92,7 +92,7 @@ Each app owns its Vitest configuration. Run these commands from the repository r
 
 `pnpm check` runs lint, formatting checks, type checking and the default suites.
 **Docker is required** for integration and E2E tests, including `pnpm test`,
-`pnpm check`, watch, coverage, and the pre-push hook. Unit and contract tests
+`pnpm check`, watch, and coverage. Unit and contract tests
 can run without Docker. Tests need no running development services or `.env`.
 
 Integration and E2E each start a disposable PostgreSQL 18 container on a random

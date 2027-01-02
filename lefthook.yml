@@ -11,11 +11,3 @@ pre-commit:
     - name: format
       run: pnpm exec oxfmt --write --no-error-on-unmatched-pattern -- {staged_files}
       stage_fixed: true
-
-pre-push:
-  parallel: true
-  jobs:
-    - name: typecheck
-      run: pnpm typecheck
-    - name: test
-      run: pnpm test
