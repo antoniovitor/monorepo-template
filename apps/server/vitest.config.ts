@@ -8,6 +8,9 @@ const databaseTests = {
 }
 
 export default defineConfig({
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     forceRerunTriggers: [
       ...configDefaults.forceRerunTriggers,
@@ -15,12 +18,14 @@ export default defineConfig({
     ],
     projects: [
       {
+        extends: true,
         test: {
           name: "unit",
           include: ["**/*.unit.test.ts"],
         },
       },
       {
+        extends: true,
         test: {
           ...databaseTests,
           name: "integration",
@@ -28,6 +33,7 @@ export default defineConfig({
         },
       },
       {
+        extends: true,
         test: {
           ...databaseTests,
           name: "e2e",

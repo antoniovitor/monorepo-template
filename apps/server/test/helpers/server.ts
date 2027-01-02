@@ -2,7 +2,8 @@ import { Layer } from "effect"
 import { HttpRouter, HttpServer } from "effect/http"
 import type { TestContext } from "vitest"
 
-import { Routes } from "../../src/routes.ts"
+import { Routes } from "@/routes.ts"
+
 import { testDatabase } from "./database.ts"
 
 export function createTestClient(context: TestContext) {

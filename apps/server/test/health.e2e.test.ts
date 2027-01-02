@@ -3,7 +3,8 @@ import { expect, it } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { HttpClient } from "effect/http"
 
-import { Server } from "../src/routes.ts"
+import { Server } from "@/routes.ts"
+
 import { testDatabase } from "./helpers/database.ts"
 
 it.live("GET /health responds over HTTP", () =>

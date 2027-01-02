@@ -4,7 +4,8 @@ import { Effect, Layer } from "effect"
 import { SecureRandom } from "effect/crypto"
 import type { TestProject } from "vitest/node"
 
-import { migrationFingerprint } from "../../src/db/migrate.ts"
+import { migrationFingerprint } from "@/db/migrate.ts"
+
 import { rebuildTemplate } from "./postgres.ts"
 
 declare module "vitest" {

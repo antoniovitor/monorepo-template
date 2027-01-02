@@ -7,7 +7,10 @@
     "types": ["vite/client"],
     "allowArbitraryExtensions": true,
     "moduleResolution": "bundler",
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src"]
 }

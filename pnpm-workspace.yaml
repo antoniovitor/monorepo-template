@@ -2,6 +2,7 @@ packages:
   - apps/*
 allowBuilds:
   cpu-features: false
+  esbuild: false
   lefthook: true
   protobufjs: false
   ssh2: false
@@ -18,5 +19,6 @@ catalog:
     oxfmt: ^0.84.0
     oxlint: ^1.99.0
     tsrs: 7.1.0
+    tsx: ^4.23.18
     typescript: 7.1.2
     vitest: 5.1.2

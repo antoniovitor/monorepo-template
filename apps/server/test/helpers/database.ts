@@ -1,7 +1,8 @@
 import { Config, Effect, Layer, Redacted } from "effect"
 import { inject } from "vitest"
 
-import { databaseLayer } from "../../src/db/index.ts"
+import { databaseLayer } from "@/db/index.ts"
+
 import { workerDatabase } from "../setup/postgres.ts"
 
 export function getWorkerDatabase() {

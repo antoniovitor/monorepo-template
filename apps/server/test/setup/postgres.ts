@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm"
 import { Array, Effect, Layer, Redacted } from "effect"
 
-import { Database, databaseLayer } from "../../src/db/index.ts"
-import { runMigrations } from "../../src/db/migrate.ts"
+import { Database, databaseLayer } from "@/db/index.ts"
+import { runMigrations } from "@/db/migrate.ts"
 
 const TEMPLATE_DATABASE = "test_template"
 const WORKER_DATABASE_PREFIX = "worker_"

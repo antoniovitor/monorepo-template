@@ -7,8 +7,8 @@
   "author": "",
   "type": "module",
   "scripts": {
-    "dev": "pnpm db:up && node --watch src/main.ts",
-    "start": "node src/main.ts",
+    "dev": "pnpm db:up && tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project unit --project integration",
     "test:unit": "vitest run --project unit",
@@ -20,7 +20,7 @@
     "db:up": "docker compose up -d --wait postgres",
     "db:down": "docker compose down",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node scripts/migrate.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
@@ -28,7 +28,8 @@
     "@effect/sql-pg": "4.2.2",
     "api": "workspace:*",
     "drizzle-orm": "1.0.0-rc.6",
-    "effect": "catalog:"
+    "effect": "catalog:",
+    "tsx": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

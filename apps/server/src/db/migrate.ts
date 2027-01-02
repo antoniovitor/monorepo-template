@@ -4,7 +4,7 @@ import { Array, Effect, pipe } from "effect"
 import { FileSystem } from "effect/FileSystem"
 import { Path } from "effect/Path"
 
-import { Database } from "./index.ts"
+import { Database } from "@/db/index.ts"
 
 function migrationsFolder(path: Path) {
   return path.resolve(import.meta.dirname, "./migrations")

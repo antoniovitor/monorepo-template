@@ -4,7 +4,8 @@ import { migrate } from "drizzle-orm/effect-postgres/migrator"
 import { Effect, Layer, Redacted } from "effect"
 import { Path } from "effect/Path"
 
-import { Database, databaseLayer } from "../src/db/index.ts"
+import { Database, databaseLayer } from "@/db/index.ts"
+
 import { getWorkerDatabase, testDatabase } from "./helpers/database.ts"
 
 it.live("connects Drizzle to this worker's cloned database", () =>

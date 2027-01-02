@@ -1,7 +1,7 @@
 import { Redacted, Schema } from "effect"
 import { afterAll, expect, it, vi } from "vitest"
 
-import env, { parseEnv } from "./env.ts"
+import env, { parseEnv } from "@/config/env.ts"
 
 // The default export is validated at import time, before any test hooks run.
 vi.mock("node:process", () => ({ loadEnvFile: vi.fn() }))
